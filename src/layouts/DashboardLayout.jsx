@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "../components/dashboard/Sidebar";
 import Header from "../components/dashboard/Header";
+import { useAuth } from "../hooks/useAuth";
 
 const PAGE_TITLES = {
   dashboard: "Dashboard",
@@ -32,10 +33,10 @@ const DashboardLayout = ({ children }) => {
     }
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("user");
-    localStorage.removeItem("userName");
-    localStorage.removeItem("authToken");
+  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+    await logout();
     navigate("/login");
   };
 
